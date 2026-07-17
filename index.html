@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบสอบถามความต้องการสอบเทียบเครื่องมือวัด / ทดสอบ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom input focus transition */
+        input, textarea, select { transition: all 0.2s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-gray-800 antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <div class="min-h-screen py-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto space-y-6">
+            
+            <div class="bg-blue-900 rounded-2xl shadow-xl overflow-hidden relative fade-in">
+                <!-- Decorative background elements -->
+                <div class="absolute top-0 right-0 -mt-16 -mr-16 w-64 h-64 bg-white opacity-5 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -mb-16 -ml-16 w-48 h-48 bg-blue-500 opacity-20 rounded-full blur-2xl"></div>
+                
+                <div class="relative p-8 sm:p-12 text-white">
+                    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 mb-6 text-center sm:text-left">
+                        <div class="w-20 h-20 bg-white rounded-xl shadow-inner flex items-center justify-center shrink-0 overflow-hidden p-2">
+                            <!-- ใส่ URL รูปโลโก้ของคุณตรงนี้ได้เลยครับ -->
+                            <img src="images/NIMT.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'">
+                        </div>
+                        <div>
+                            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">แบบสอบถามความต้องการสอบเทียบเครื่องมือวัด / ทดสอบ</h1>
+                            <div class="inline-flex items-center gap-2 bg-blue-800/80 px-4 py-2 rounded-lg text-sm font-medium border border-blue-700/50 backdrop-blur-sm">
+                                <svg class="w-5 h-5 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>วัตถุประสงค์: เพื่อรวบรวมข้อมูล และวางแผนการให้บริการสอบเทียบเครื่องมือวัด / ทดสอบ ให้สอดคล้องกับความต้องการของผู้ใช้งานภายในประเทศ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="status-message" class="hidden p-4 rounded-xl flex items-start gap-3 shadow-md transition-all fade-in">
+                <svg id="status-icon-error" class="hidden w-6 h-6 shrink-0 text-red-600 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                <svg id="status-icon-success" class="hidden w-6 h-6 shrink-0 text-emerald-600 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <p id="status-text" class="font-medium text-base"></p>
+            </div>
+
+            <form id="calibration-form" class="space-y-6">
+                
+                <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 fade-in relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-blue-600"></div>
+                    <div class="flex items-center gap-3 mb-8 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-blue-600 font-bold text-lg">1</div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">ส่วนที่ 1: ข้อมูลผู้ประสานงาน / หน่วยงาน</h2>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700">ชื่อ-นามสกุล <span class="text-red-500">*</span></label>
+                            <input type="text" id="fullname" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700">แผนก/ฝ่าย <span class="text-red-500">*</span></label>
+                            <input type="text" id="department" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                            <input type="tel" id="phone" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700">อีเมล <span class="text-red-500">*</span></label>
+                            <input type="email" id="email" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 fade-in relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-indigo-600"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600 font-bold text-lg">2</div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">ส่วนที่ 2: รายละเอียดเครื่องมือวัด / ทดสอบ ที่ต้องการสอบเทียบ</h2>
+                    </div>
+                    
+                    <p class="text-sm text-slate-500 mb-6 bg-slate-50 p-3 rounded-lg border border-slate-100">
+                        <span class="font-semibold text-slate-700">คำแนะนำ:</span> กรุณากรอกข้อมูลเครื่องมือที่ต้องการสอบเทียบ หากมีมากกว่า 5 รายการ สามารถกดปุ่ม "เพิ่มรายการเครื่องมือ" ด้านล่างได้ครับ
+                    </p>
+
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm hide-scrollbar mb-4">
+                        <table class="w-full text-sm text-left border-collapse bg-white min-w-[1000px]">
+                            <thead class="bg-slate-100 text-slate-700 border-b-2 border-slate-200">
+                                <tr>
+                                    <th class="p-4 font-bold text-center w-16">ลำดับ</th>
+                                    <th class="p-4 font-bold w-48">ชื่อเครื่องมือ<br/><span class="text-xs font-normal text-slate-500">(Description)</span></th>
+                                    <th class="p-4 font-bold w-36">รุ่น<br/><span class="text-xs font-normal text-slate-500">(Model)</span></th>
+                                    <th class="p-4 font-bold w-36">ผู้ผลิต<br/><span class="text-xs font-normal text-slate-500">(Manufacturer)</span></th>
+                                    <th class="p-4 font-bold w-40">ค่าความไม่แน่นอนที่ต้องการ<br/><span class="text-xs font-normal text-slate-500">(Required uncertainty)</span></th>
+                                    <th class="p-4 font-bold w-36">ความถี่ในการสอบเทียบ<br/><span class="text-xs font-normal text-slate-500">(Calibration period)</span></th>
+                                    <th class="p-4 font-bold w-40">หมายเหตุ<br/><span class="text-xs font-normal text-slate-500">(Note)</span></th>
+                                    <th class="p-4 font-bold text-center w-16">ลบ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="instrument-table-body" class="divide-y divide-slate-100">
+                                <!-- แถวจะถูกสร้างด้วย Javascript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <button type="button" onclick="addInstrumentRow()" class="flex items-center gap-2 px-5 py-2.5 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 hover:text-indigo-800 font-semibold rounded-lg transition-colors border border-indigo-200">
+                            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                            เพิ่มรายการเครื่องมือ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 fade-in relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
+                    <div class="flex items-center gap-3 mb-6 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 font-bold text-lg">3</div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-slate-800">ส่วนที่ 3: ข้อมูลเพิ่มเติม / ความต้องการพิเศษ</h2>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <textarea id="additionalInfo" rows="4" class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-4 focus:bg-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none resize-none" placeholder="ระบุความต้องการพิเศษ หรือ ข้อมูลเพิ่มเติมที่ท่านต้องการแจ้งให้สถาบันทราบ (ถ้ามี)..."></textarea>
+                    </div>
+
+                    <!-- PDPA Section -->
+                    <div class="pt-8 border-t border-slate-200">
+                        <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            การคุ้มครองข้อมูลส่วนบุคคล (PDPA)
+                        </h3>
+                        
+                        <div class="bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200 text-sm text-slate-600 leading-relaxed mb-6">
+                            <p class="font-bold text-slate-800 text-base mb-2">ข้าพเจ้ายินยอมเปิดเผยข้อมูลส่วนบุคคลให้กับสถาบันมาตรวิทยาแห่งชาติ</p>
+                            <p class="mb-2">ข้อมูลทั้งหมดจัดเก็บโดยสถาบันมาตรวิทยาแห่งชาติ เพื่อใช้ในการติดต่อประสานงานและให้บริการสอบเทียบเครื่องมือวัดกับท่าน</p>
+                            <p class="mb-2"><strong>การคุ้มครองข้อมูลส่วนบุคคล:</strong> สถาบันมาตรวิทยาแห่งชาติ (มว.) อาจมีความจำเป็นต้องเก็บ ใช้ หรือเปิดเผยข้อมูลส่วนบุคคลของท่าน เพื่อการประสานงานให้มีประสิทธิภาพ สถาบันขอสงวนสิทธิ์ในการเก็บรักษาข้อมูลนี้ต่อไปจนกว่าภารกิจจะเสร็จสิ้นตามที่กฎหมายกำหนด</p>
+                        </div>
+
+                        <label class="flex items-start cursor-pointer group p-4 border-2 rounded-xl transition-all hover:bg-slate-50 border-slate-200" id="pdpa-label">
+                            <div class="flex items-center h-5 mt-0.5">
+                                <input id="pdpa-consent" name="pdpaConsent" type="checkbox" required class="w-6 h-6 text-blue-600 border-slate-300 rounded focus:ring-blue-500 cursor-pointer transition-colors" onchange="document.getElementById('pdpa-label').classList.toggle('border-blue-500', this.checked); document.getElementById('pdpa-label').classList.toggle('bg-blue-50/50', this.checked);">
+                            </div>
+                            <div class="ml-4">
+                                <span class="block text-base font-bold text-slate-800 group-hover:text-blue-700 transition-colors">ข้าพเจ้ายินยอม</span>
+                                <span class="block text-sm text-slate-500 mt-1">ข้าพเจ้าได้อ่านและทำความเข้าใจนโยบายความเป็นส่วนตัว และยินยอมให้ดำเนินการตามเงื่อนไขดังกล่าวข้างต้น <span class="text-red-500">*</span></span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-4 pb-12 flex justify-center sm:justify-end">
+                    <button type="submit" id="btn-submit" class="flex items-center justify-center gap-3 px-10 py-4 rounded-xl text-white font-bold text-lg w-full sm:w-auto transition-all shadow-lg bg-blue-600 hover:bg-blue-700 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0">
+                        <span id="submit-text" class="flex items-center gap-2">
+                            ส่งข้อมูลแบบสอบถาม
+                            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const tableBody = document.getElementById('instrument-table-body');
+        let rowCount = 0;
+
+        // เริ่มต้นด้วยการสร้างตาราง 5 แถว
+        document.addEventListener('DOMContentLoaded', () => {
+            for(let i=0; i<5; i++) {
+                addInstrumentRow();
+            }
+        });
+
+        function addInstrumentRow() {
+            rowCount++;
+            const tr = document.createElement('tr');
+            tr.id = `row-${rowCount}`;
+            tr.className = 'hover:bg-slate-50/50 transition-colors group';
+            
+            tr.innerHTML = `
+                <td class="p-3 border-r border-slate-100 text-center font-semibold text-slate-500 row-number">${rowCount}</td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_name" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="ระบุชื่อเครื่องมือ..."></td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_model" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="ระบุรุ่น..."></td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_mfg" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="ระบุผู้ผลิต..."></td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_unc" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="เช่น 0.01 mm"></td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_period" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="เช่น 1 ปี"></td>
+                <td class="p-2 border-r border-slate-100"><input type="text" name="inst_note" class="w-full p-2 border border-transparent hover:border-slate-200 focus:border-blue-500 focus:ring-1 focus:ring-blue-500 rounded bg-transparent focus:bg-white outline-none" placeholder="-"></td>
+                <td class="p-2 text-center">
+                    <button type="button" onclick="removeRow(${rowCount})" class="p-1.5 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded transition-colors" title="ลบแถว">
+                        <svg class="w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                    </button>
+                </td>
+            `;
+            tableBody.appendChild(tr);
+            updateRowNumbers();
+        }
+
+        function removeRow(id) {
+            const row = document.getElementById(`row-${id}`);
+            if(row && tableBody.children.length > 1) {
+                row.remove();
+                updateRowNumbers();
+            } else {
+                alert("ต้องมีข้อมูลเครื่องมือวัดอย่างน้อย 1 รายการครับ");
+            }
+        }
+
+        function updateRowNumbers() {
+            const rows = tableBody.querySelectorAll('tr');
+            rows.forEach((row, index) => {
+                row.querySelector('.row-number').innerText = index + 1;
+            });
+        }
+
+        // ฟังก์ชันดึงข้อมูลจากตาราง
+        function getInstrumentsData() {
+            const data = [];
+            const rows = tableBody.querySelectorAll('tr');
+            rows.forEach(row => {
+                const name = row.querySelector('input[name="inst_name"]').value.trim();
+                const model = row.querySelector('input[name="inst_model"]').value.trim();
+                const mfg = row.querySelector('input[name="inst_mfg"]').value.trim();
+                const unc = row.querySelector('input[name="inst_unc"]').value.trim();
+                const period = row.querySelector('input[name="inst_period"]').value.trim();
+                const note = row.querySelector('input[name="inst_note"]').value.trim();
+
+                // จะบันทึกเฉพาะบรรทัดที่มีการพิมพ์ 'ชื่อเครื่องมือ' เท่านั้น
+                if (name !== "") {
+                    data.push({ name, model, mfg, unc, period, note });
+                }
+            });
+            return data;
+        }
+
+        function showStatus(type, message) {
+            const statusDiv = document.getElementById('status-message');
+            const textDiv = document.getElementById('status-text');
+            const iconError = document.getElementById('status-icon-error');
+            const iconSuccess = document.getElementById('status-icon-success');
+
+            statusDiv.classList.remove('hidden', 'bg-red-50', 'border-red-200', 'text-red-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'border');
+            iconError.classList.add('hidden');
+            iconSuccess.classList.add('hidden');
+
+            textDiv.innerText = message;
+            statusDiv.classList.add('border');
+
+            if (type === 'error') {
+                statusDiv.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+                iconError.classList.remove('hidden');
+            } else if (type === 'success') {
+                statusDiv.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                iconSuccess.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        const form = document.getElementById('calibration-form');
+        const btnSubmit = document.getElementById('btn-submit');
+        let isSubmitting = false;
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            document.getElementById('status-message').classList.add('hidden');
+
+            const instruments = getInstrumentsData();
+            
+            // เช็คว่ามีกรอกเครื่องมือมาบ้างไหม
+            if (instruments.length === 0) {
+                showStatus('error', 'กรุณากรอกชื่อเครื่องมือที่ต้องการสอบเทียบอย่างน้อย 1 รายการครับ');
+                return;
+            }
+
+            if(isSubmitting) return;
+            isSubmitting = true;
+
+            const submitBtnOriginalHTML = btnSubmit.innerHTML;
+            btnSubmit.innerHTML = `
+                <span class="flex items-center gap-2">
+                    <svg class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    กำลังบันทึกข้อมูล...
+                </span>
+            `;
+            btnSubmit.classList.add('cursor-not-allowed', 'opacity-80');
+
+            const payload = {
+                timestamp: new Date().toISOString(),
+                fullname: document.getElementById('fullname').value.trim(),
+                department: document.getElementById('department').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                instruments: JSON.stringify(instruments), // ส่งไปแบบ JSON String
+                additionalInfo: document.getElementById('additionalInfo').value.trim() || "-",
+                pdpaConsent: document.getElementById('pdpa-consent').checked ? "ยินยอม" : "ไม่ยินยอม"
+            };
+
+            try {
+                // ⚠️ นำ URL จาก Google Apps Script (Deploy) มาใส่ตรงนี้ครับ ⚠️
+                const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzz0MFnTefI3TLqzESw9izBowPbgoQiP1UAlZgwCef36m5mBaU5iEdxqJT3IveBam05/exec"; 
+                
+                if(SCRIPT_URL === "") {
+                    // จำลองการโหลดถ้ายังไม่ใส่ URL
+                    await new Promise(resolve => setTimeout(resolve, 1500));
+                    console.log("Data Payload:", payload);
+                    showStatus('success', 'จำลองการบันทึกข้อมูลสำเร็จ! (เพื่อใช้งานจริง กรุณานำ URL จาก Google Apps Script มาใส่ในไฟล์ HTML)');
+                } else {
+                    await fetch(SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        cache: 'no-cache',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    showStatus('success', 'บันทึกข้อมูลความต้องการสอบเทียบเรียบร้อยแล้ว ขอขอบคุณที่ให้ความร่วมมือครับ');
+                }
+
+                // ล้างฟอร์มทั้งหมดหลังส่งเสร็จ
+                form.reset();
+                document.getElementById('pdpa-label').classList.remove('border-blue-500', 'bg-blue-50/50');
+                
+                // ล้างตารางและสร้างใหม่ 5 แถว
+                tableBody.innerHTML = '';
+                rowCount = 0;
+                for(let i=0; i<5; i++) { addInstrumentRow(); }
+
+            } catch (error) {
+                console.error("Error:", error);
+                showStatus('error', 'เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง หรือตรวจสอบอินเทอร์เน็ต');
+            } finally {
+                isSubmitting = false;
+                btnSubmit.innerHTML = submitBtnOriginalHTML;
+                btnSubmit.classList.remove('cursor-not-allowed', 'opacity-80');
+            }
+        });
+    </script>
+</body>
+</html>
