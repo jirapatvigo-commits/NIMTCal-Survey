@@ -65,6 +65,12 @@
                             <input type="text" id="fullname" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
                         </div>
 
+                        <!-- เพิ่มช่องชื่อหน่วยงาน / บริษัท -->
+                        <div class="space-y-2">
+                            <label class="block text-sm font-bold text-slate-700">ชื่อหน่วยงาน / บริษัท <span class="text-red-500">*</span></label>
+                            <input type="text" id="company" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
+                        </div>
+
                         <div class="space-y-2">
                             <label class="block text-sm font-bold text-slate-700">แผนก/ฝ่าย <span class="text-red-500">*</span></label>
                             <input type="text" id="department" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
@@ -75,7 +81,8 @@
                             <input type="tel" id="phone" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
                         </div>
 
-                        <div class="space-y-2">
+                        <!-- ให้อีเมลขยายเต็ม 2 คอลัมน์เพื่อความสวยงามสมดุล -->
+                        <div class="space-y-2 sm:col-span-2">
                             <label class="block text-sm font-bold text-slate-700">อีเมล <span class="text-red-500">*</span></label>
                             <input type="email" id="email" required class="w-full rounded-xl border-slate-300 border bg-slate-50/50 p-3.5 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"/>
                         </div>
@@ -298,6 +305,7 @@
             const payload = {
                 timestamp: new Date().toISOString(),
                 fullname: document.getElementById('fullname').value.trim(),
+                company: document.getElementById('company').value.trim(), // เพิ่มตัวแปร company สำหรับส่งข้อมูล
                 department: document.getElementById('department').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
                 email: document.getElementById('email').value.trim(),
@@ -308,7 +316,7 @@
 
             try {
                 // ⚠️ นำ URL จาก Google Apps Script (Deploy) มาใส่ตรงนี้ครับ ⚠️
-                const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzz0MFnTefI3TLqzESw9izBowPbgoQiP1UAlZgwCef36m5mBaU5iEdxqJT3IveBam05/exec"; 
+                const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxhbSfXiK-E-j_xFh_lufNTJRIq0SWz4AVaNR96JNQ4zFwD9pKmk0TlDBT-LnRPu5M/exec"; 
                 
                 if(SCRIPT_URL === "") {
                     // จำลองการโหลดถ้ายังไม่ใส่ URL
